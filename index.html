@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Independent research prototype for discovering occupational health and safety training across the United States.">
+  <title>Occupational Health &amp; Safety Training Navigator | Prototype 2 · release candidate</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/leaflet/leaflet.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#search">Skip to search and filters</a>
+  <div class="research-notice"><strong>Prototype 2 · release candidate</strong> · Independent AOEC / NIOSH research concept, not an official directory</div>
+  <header class="masthead">
+    <div class="wrap head-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">✳</span><span>Occupational Health &amp; Safety</span></div>
+      <nav aria-label="Primary navigation"><a href="#map-section">Explore map</a><a href="#directory">Directory</a><a href="#method">Data &amp; sources</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro">
+      <div><h1>Find your next training program.</h1><p>Explore occupational medicine, industrial hygiene, occupational health nursing, safety and related disciplines in one national navigator.</p></div>
+      <div class="snapshot"><span>Research reviewed</span><strong>December 30, 2026</strong><a href="#method">How we checked the data ↗</a></div>
+    </section>
+    <section class="filters" aria-labelledby="filters-title">
+      <h2 id="filters-title" class="visually-hidden">Find training resources</h2>
+      <div class="search-row">
+        <div class="field search-field"><label for="search">Search</label><input id="search" type="search" placeholder="Institution, city, state or award number"></div>
+        <div class="field"><label for="affiliation">NIOSH affiliation</label><select id="affiliation"><option value="all">All affiliations</option><option value="ERC">ERC</option><option value="TPG">TPG</option><option value="other">Other / not established</option></select></div>
+        <div class="field"><label for="view">Resource type</label><select id="view"><option value="all">All resources</option><option value="program">Training programs</option><option value="center">ERC centers</option><option value="residency">OEM residencies</option></select></div>
+      </div>
+      <div class="discipline-title">Discipline</div>
+      <div id="disciplines" class="disciplines" role="group" aria-label="Filter by discipline"></div>
+      <div class="filter-foot">
+        <label class="archive-check"><input type="checkbox" id="archived"> Include closed or held records for research</label>
+        <div class="filter-actions"><button type="button" id="reset" class="link-button">Reset all filters</button><a href="#directory-title" id="results-link" class="results-link">View results ↓</a></div>
+      </div>
+    </section>
+    <section id="map-section" class="map-section" aria-labelledby="map-title">
+      <div class="section-heading">
+        <div><h2 id="map-title">Explore training locations</h2><p id="map-count" class="muted"></p></div>
+        <button id="fit" type="button" class="outline">Fit results</button>
+      </div>
+      <div class="map-frame">
+        <div id="map" role="region" aria-label="Interactive map of approximate training locations" aria-describedby="map-keyboard"></div>
+        <div class="map-legend" aria-label="Map markers">
+          <span><span class="legend-pin erc" aria-hidden="true">E</span> ERC</span><span><span class="legend-pin tpg" aria-hidden="true">T</span> TPG</span><span><span class="legend-pin other" aria-hidden="true">R</span> Other residency</span><span><span class="legend-pin multi" aria-hidden="true">+</span> Multiple affiliations or shared anchor</span><span><span class="legend-pin cluster-pin" aria-hidden="true">3</span> Nearby locations (click to zoom)</span>
+        </div>
+      </div>
+      <p id="map-keyboard" class="visually-hidden">Use the arrow keys to pan, plus or minus to zoom, and Tab to reach map controls and locations. Enter or Space activates a marker. Use View results above the map to bypass it.</p>
+      <p id="map-note" class="small muted">Pins show approximate institution or center anchors, not exact campuses. Numbered clusters count plotted locations, not programs. Multi-site resources remain available in the list.</p>
+      <p id="map-error" class="tile-warning" hidden>Map tiles are unavailable. Approximate markers and all directory results still work. Connect to the internet for the geographic basemap.</p>
+    </section>
+    <section id="directory" class="directory" aria-labelledby="directory-title">
+      <div class="section-heading"><div><h2 id="directory-title" tabindex="-1">Matching training resources</h2><p id="summary" role="status" aria-live="polite" aria-atomic="true" class="muted"></p></div><span class="small muted" id="sort-note">Sorted by institution name</span></div>
+      <div id="cards" class="cards"></div>
+      <p id="empty" class="empty" hidden>No matching training resources. Try another discipline, affiliation or search term.</p>
+    </section>
+    <section id="method" class="method" aria-labelledby="method-title">
+      <h2 id="method-title" tabindex="-1">Data &amp; sources</h2>
+      <div class="method-grid">
+        <div><h3>What this includes</h3><p>The original 20 OEM residency records, two additional documented historical OEM closures, all 18 CDC ERC centers, and all 30 CDC TPG directory entries. Four original OEM programs also listed by CDC as TPGs are merged rather than duplicated. Center training areas are linked to provider pages; they are not separate verified degree or grant records.</p><p>The initial ERC/TPG audit identified positive FY2026 federal funding evidence for 38 of 48 CDC directory entries. These counts are listings, not distinct awards.</p></div>
+        <div><h3>How to interpret evidence</h3><p>FY2026 funding evidence is not a guarantee of current recruitment or trainee eligibility. OEM application status was checked against AAMC ERAS 2027 on December 30, 2026; 15 of 20 AAMC-listed programs were participating, one was no longer accepting applications, and four were not participating. This is not a count of open positions. Documented Kentucky, HealthPartners and two WVU closures, plus one held Ohio University listing, are excluded from default results. Multi-campus ERCs use approximate center anchors; some center training areas need reconfirmation.</p><p>Marshall University and new commercial fishing awards are research leads, not added to the active directory without scope and program confirmation.</p></div>
+      </div>
+      <div class="source-links"><a href="https://www.cdc.gov/niosh/extramural-programs/php/about/ercs.html" target="_blank" rel="noopener noreferrer">NIOSH ERC directory ↗</a><a href="https://www.cdc.gov/niosh/extramural-programs/php/about/tpgs.html" target="_blank" rel="noopener noreferrer">NIOSH TPG directory ↗</a><a href="https://www.cdc.gov/niosh/extramural-programs/php/data-research/2025-annual-report.html" target="_blank" rel="noopener noreferrer">FY2025 annual report ↗</a><a href="https://taggs.hhs.gov/" target="_blank" rel="noopener noreferrer">HHS TAGGS ↗</a><a href="https://reporter.nih.gov/" target="_blank" rel="noopener noreferrer">NIH RePORTER ↗</a><a href="https://systems.aamc.org/eras/erasstats/par/display.cfm?NAV_ROW=PAR&amp;SPEC_CD=382" target="_blank" rel="noopener noreferrer">AAMC ERAS 2027 OEM directory ↗</a><a href="https://aoec.org/oem/how-to-apply/" target="_blank" rel="noopener noreferrer">AOEC application guidance ↗</a></div>
+    </section>
+  </main>
+  <footer><div class="wrap">Research prototype prepared for discussion. Verify application availability directly with the provider. No changes have been made to AOEC’s website.</div></footer>
+</body>
+</html>
